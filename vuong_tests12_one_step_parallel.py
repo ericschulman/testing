@@ -411,6 +411,24 @@ def sw_bs_test(ll1, grad1, hess1, params1, ll2, grad2, hess2, params2,
     return out
 
 
+def sw_tail_stat(ll_f, ll_g, epsilon=.5, *, center=0., adjustment=0.):
+    """S-W statistic along the last axis. Center and adjustment use sum units."""
+    f, g = np.asarray(ll_f), np.asarray(ll_g)
+    if f.shape != g.shape or f.ndim == 0 or not f.shape[-1] or f.shape[-1] % 2:
+        raise ValueError("Use matching likelihood arrays with positive even n.")
+
+    n = f.shape[-1]
+    d = f - g
+    a, b = f[..., ::2], g[..., 1::2]
+
+    num = d.sum(-1) + epsilon * (a.sum(-1) - b.sum(-1))
+    var = (1 + epsilon) * d.var(-1) + epsilon**2 / 2 * (
+        a.var(-1) + b.var(-1)
+    )
+
+    return (num - center + adjustment) / np.sqrt(n * var)
+
+
 
 def _monte_carlo_serial(
     total, gen_data, setup_shi,
