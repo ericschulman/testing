@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "seed": 20261228,
+  "outer": 700,
+  "trials": 1000,
+  "K": 9,
+  "epsilon": 0.5,
+  "alpha": 0.05,
+  "trace": true,
+  "shi": true,
+  "tuned": true,
+  "classical_size": false,
+  "code_hash": "492f9aa0dd6cdab5723ce815646675bf4b3fd5f8436191f812f513c9996451d4"
+}
