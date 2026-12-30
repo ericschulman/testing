@@ -134,3 +134,10 @@ dmypy.json
 
 # Pyre type checker
 .pyre/
+
+# Generated simulation output
+figs/
+*.png
+paper_figs_parallel_one_step/
+singleton_revision_quick/
+singleton_revision_results/
